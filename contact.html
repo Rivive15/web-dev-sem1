@@ -1,0 +1,90 @@
+<!-- a page for contacting the website owner -->
+<!DOCTYPE html>
+ <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>John's Car Collection</title>
+        <link rel="icon" href="./images/logo.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="styles.css">
+        <script src="theme.js" defer></script>
+    </head>
+    <body> 
+        <header class="shared">
+            <div class="header-brand">
+                <div class="logo" role="img" aria-label="John's Car Collection monogram">
+                    <span class="logo-j">J</span>
+                    <span class="logo-c">c</span>
+                </div>
+            </div>
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html" data-label="Home"><span>Home</span></a></li>
+                    <li><a href="about.html" data-label="About"><span>About</span></a></li>
+                    <li><a href="contact.html" data-label="Contact" aria-current="page"><span>Contact</span></a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="controls-menu-toggle" type="button" aria-label="Show display options" aria-controls="header-controls" aria-expanded="false" title="Show display options">
+                    <span aria-hidden="true">☰</span>
+                </button>
+                <div class="header-controls" id="header-controls">
+                    <button class="theme-toggle" type="button" aria-label="Switch to night mode" aria-pressed="false" title="Switch to night mode">
+                        <span class="theme-icon" aria-hidden="true">☾</span>
+                    </button>
+                    <button class="font-toggle" type="button" aria-label="Turn readable font on" aria-pressed="false" title="Turn readable font on">
+                        <span aria-hidden="true">T</span>
+                    </button>
+                    <button class="lab-toggle" type="button" aria-label="Switch to Lab 6 background" aria-pressed="false" title="Switch to Lab 6 background">
+                        <span class="lab6" aria-hidden="true">🚗</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <main>
+            <h1>Contact Me</h1>
+            <p>If you have any questions or would like to get in touch, please fill out the form below:</p>
+            <div class="contact-form">
+                <form id="contactForm" action="submit_form.php" method="post">
+                    <div class="name-fields">
+                        <div class="form-field">
+                            <label for="firstname">First name:</label>
+                            <input type="text" id="firstname" name="firstname" placeholder="Enter your first name" required>
+                            <span class="error-message" id="firstnameError"></span>
+                        </div>
+                        <div class="form-field">
+                            <label for="lastname">Last name:</label>
+                            <input type="text" id="lastname" name="lastname" placeholder="Enter your last name" required>
+                            <span class="error-message" id="lastnameError"></span>
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+                    <div class="form-field">
+                        <label for="reason-inquiry">Reason for inquiry:</label>
+                        <select id="reason-inquiry" name="reason for inquiry" required>
+                            <option value="">Select a reason</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="technical">Technical Support</option>
+                        </select>
+                        <span class="error-message" id="reasonError"></span>
+                    </div>
+                    <div class="form-field">
+                        <label for="message">Message:</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Enter your message" required></textarea>
+                        <span class="error-message" id="messageError"></span>
+                    </div>
+                    <button type="submit" class="submit-button">Submit</button>
+                </form>
+                <div id="formSuccess" class="form-success" role="status" aria-live="polite" hidden>
+                    <h2>Message submitted successfully!</h2>
+                    <p>Thank you for getting in touch. I'll get back to you soon.</p>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>

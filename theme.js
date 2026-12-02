@@ -123,3 +123,61 @@ controlsMenuToggle.addEventListener("click", () => {
     controlsMenuToggle.setAttribute("aria-label", label);
     controlsMenuToggle.title = label;
 });
+
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+    contactForm.noValidate = true;
+    contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const errorElements = contactForm.querySelectorAll(".error-message");
+        errorElements.forEach((element) => {
+            element.textContent = "";
+            element.style.display = "none";
+        });
+
+        const firstname = document.getElementById("firstname").value.trim();
+        const lastname = document.getElementById("lastname").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const reason = document.getElementById("reason-inquiry").value;
+        const message = document.getElementById("message").value.trim();
+        let isValid = true;
+
+        if (firstname === "") {
+            document.getElementById("firstnameError").textContent = "First name is required.";
+            document.getElementById("firstnameError").style.display = "block";
+            isValid = false;
+        }
+
+        if (lastname === "") {
+            document.getElementById("lastnameError").textContent = "Last name is required.";
+            document.getElementById("lastnameError").style.display = "block";
+            isValid = false;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (email === "" || !emailRegex.test(email)) {
+            document.getElementById("emailError").textContent = "Please enter a valid email address.";
+            document.getElementById("emailError").style.display = "block";
+            isValid = false;
+        }
+
+        if (reason === "") {
+            document.getElementById("reasonError").textContent = "Please select a reason for your inquiry.";
+            document.getElementById("reasonError").style.display = "block";
+            isValid = false;
+        }
+
+        if (message === "") {
+            document.getElementById("messageError").textContent = "Message is required.";
+            document.getElementById("messageError").style.display = "block";
+            isValid = false;
+        }
+
+        if (isValid) {
+            contactForm.hidden = true;
+            document.getElementById("formSuccess").hidden = false;
+        }
+    });
+}

@@ -287,6 +287,9 @@ nav a:focus-visible > span {
 nav a:hover,
 nav a:focus-visible,
 nav a:active,
+.contact-form button:hover,
+.contact-form button:focus-visible,
+.contact-form button:active,
 .font-toggle:hover,
 .font-toggle:focus-visible,
 .font-toggle:active,
@@ -348,6 +351,87 @@ nav a[aria-current="page"],
 
     .shared.controls-open .header-controls {
         display: flex;
+    }
+}
+
+main .contact-form {
+    max-width: 36rem;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.contact-form form[hidden] {
+    display: none;
+}
+
+.contact-form .name-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.contact-form .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid var(--main);
+    border-radius: 0.25rem;
+    background-color: var(--neutral);
+    color: var(--main);
+    font: inherit;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    align-self: center;
+    padding: 0.6rem 1.25rem;
+    border: 0;
+    border-radius: 0.4rem;
+    background-color: var(--main);
+    color: var(--neutral);
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+}
+
+.form-success {
+    padding: 1.5rem;
+    border: 1px solid var(--main);
+    border-radius: 0.4rem;
+    text-align: center;
+}
+
+.form-success h2 {
+    margin-top: 0;
+}
+
+.error-message {
+    color: var(--highlight);
+    font-size: 0.875rem;
+    min-height: 1.25rem;
+    display: none;
+}
+
+
+@media (max-width: 480px) {
+    .contact-form .name-fields {
+        grid-template-columns: 1fr;
     }
 }
 
